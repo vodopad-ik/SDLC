@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+mainframe **activity** AD-01 Сеанс синхронного перевода речи (UC-03 / UC-05)
+
+start
+:Выбрать источник аудио (PID/Loopback)\nи запустить сессию перевода;
+:Инициализировать WASAPI, SPSC-буфер\nи открыть WebSocket к Gemini Live;
+
+if () then ([устройство или сеть недоступны])
+  :Вывести диагностику ошибки в Launcher\nи предложить Default Render Device;
+  stop
+else ([канал готов])
+  :Открыть стелс-оверлей DWM\n(WDA_EXCLUDEFROMCAPTURE);
+  while () is ([сессия активна])
+    :Захватить аудиофрейм 32 мс (512 сэмплов)\nиз SPSC-буфера;
+    :Выполнить инференс Silero VAD\nна ONNX Runtime CPU;
+    if () then ([вероятность речи ≥ 0.6])
+      :Передать аудиосегмент в Gemini Live\nи отобразить промежуточный перевод (interim);
+    else ([тишина ≥ 550 мс])
+      if () then ([есть незавершённая реплика])
+        :Зафиксировать карточку Never-Erase (final)\nи сохранить реплику в CallSession;
+      else ([реплики нет])
+      endif
+    endif
+  endwhile ([остановка сессии])
+  :Остановить захват WASAPI и выполнить\nатомарный экспорт стенограммы (MD / TXT);
+  stop
+endif
+
+@enduml

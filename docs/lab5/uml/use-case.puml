@@ -1,0 +1,50 @@
+@startuml
+!include _style.iuml
+left to right direction
+skinparam nodesep 22
+skinparam ranksep 60
+
+actor "**Участник созвона**\n<size:10>Настраивает аудио и читает\n<size:10>перевод в стелс-оверлее" as User
+actor "**Организатор сессии**\n<size:10>Ведёт глоссарий, ключи API\n<size:10>и экспортирует стенограммы" as Organizer
+
+Organizer --|> User
+
+rectangle "Elor (Система синхронного перевода для созвонов)" {
+  usecase "UC-03\nВести сессию\nсинхронного перевода\n<size:10>Субтитры Never-Erase в DWM" as UC03
+  usecase "UC-05\nВыполнять двусторонний\nперевод диалога\n<size:10>Динамики + микрофон (CHG-002)" as UC05
+  usecase "UC-09\nДиагностировать\nаудиопоток и задержку\n<size:10>Уровень сигнала и телеметрия" as UC09
+  usecase "UC-01\nНастроить источник аудио\nи параметры сессии\n<size:10>PID звонка, Loopback и языки" as UC01
+  usecase "UC-04\nПереключить режим\nотображения оверлея\n<size:10>Click-Through, Mini-HUD, хоткеи" as UC04
+  usecase "UC-02\nУправлять глоссарием\nи API-ключами\n<size:10>Словарь IT и Credential Store" as UC02
+  usecase "UC-06\nЭкспортировать\nстенограмму созвона\n<size:10>Markdown и TXT (UTF-8 BOM)" as UC06
+
+  usecase "UC-07\nВосстановить соединение\nпри сбое сети\n<size:10>Автореконнект с бэкоффом" as UC07
+  usecase "UC-08\nДетектировать речевую\nактивность (Silero VAD)\n<size:10>Фреймы 32 мс, пауза 550 мс" as UC08
+}
+
+actor "**Облачный ИИ-сервис (Gemini Live)**\n<size:10>Потоковое распознавание\n<size:10>и перевод речевых сегментов" as Gemini
+actor "**Аудиоподсистема ОС (WASAPI)**\n<size:10>Поставляет PCM-потоки\n<size:10>динамиков, PID и микрофона" as WASAPI
+
+User --> UC03
+User --> UC05
+User --> UC09
+User --> UC01
+User --> UC04
+
+Organizer --> UC02
+Organizer --> UC06
+
+UC03 <.. UC07 : <<extend>>
+UC03 ..> UC08 : <<include>>
+UC05 ..> UC08 : <<include>>
+UC09 ..> UC08 : <<include>>
+
+UC03 -- Gemini
+UC05 -- Gemini
+UC07 -- Gemini
+
+UC05 -- WASAPI
+UC09 -- WASAPI
+UC01 -- WASAPI
+
+@enduml

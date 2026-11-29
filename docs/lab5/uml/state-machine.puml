@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+mainframe **state machine** SM-01 Жизненный цикл сессии перевода (CallSession)
+hide empty description
+
+state "Настройка\n(Ожидание)" as Idle
+state "Инициализация\nаудио и сети" as Init
+state "Прослушивание\n(Тишина)" as Listening
+state "Обработка речи\nи перевод" as Translating
+state "Переподключение\n(Сбой сети)" as Reconnecting
+state "Завершение\nи экспорт" as Exporting
+
+[*] --> Idle
+Idle --> Init : запустить сессию\n[источник и API-ключ заданы]
+Init --> Idle : ошибка WASAPI или авторизации /\nпоказать диагностику
+Init --> Listening : аудио и WebSocket готовы /\nоткрыть стелс-оверлей
+
+Listening --> Translating : vad.speech_start [p ≥ 0.6] /\nстримить аудиочанки
+Translating --> Listening : тишина ≥ 550 мс /\nкоммит карточки Never-Erase
+
+Listening --> Reconnecting : обрыв WebSocket /\nзапустить бэкофф
+Translating --> Reconnecting : обрыв WebSocket /\nзапустить бэкофф
+Reconnecting --> Listening : соединение восстановлено /\nобновить статус HUD
+
+Listening --> Exporting : остановить сессию /\nостановить WASAPI
+Translating --> Exporting : остановить сессию /\nостановить WASAPI
+Reconnecting --> Exporting : лимит попыток исчерпан\nили отмена пользователем
+
+Exporting --> [*] : стенограмма сохранена\n(Markdown / TXT)
+Idle --> [*] : закрыть приложение
+
+@enduml

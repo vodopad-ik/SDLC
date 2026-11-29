@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+hide footbox
+mainframe **sd** SD-01 Обработка реплики в сеансе перевода (UC-03 / UC-05)
+
+actor "Участник\nсозвона" as User
+boundary "Стелс-оверлей\n(elor-app)" as UI
+participant "Ядро WASAPI\n(elor-engine)" as Engine
+participant "Silero VAD /\nTurnDetector" as VAD
+participant "Клиент Gemini\n(WebSocket)" as Gemini
+
+User -> UI : Запустить перевод (PID, языки)
+activate UI
+UI -> Engine : session.start(pid, langPair)
+activate Engine
+Engine -> VAD : processFrame(AudioChunk 32 мс)
+activate VAD
+VAD --> Engine : speechProb ≥ 0.6 (SpeechSegment)
+deactivate VAD
+
+alt речь обнаружена и сеть доступна
+  Engine -> Gemini : streamAudioChunk(pcm16k, role)
+  activate Gemini
+  Gemini --> Engine : перевод реплики (≤ 700 мс)
+  deactivate Gemini
+  Engine --> UI : subtitles.final(TurnSegment, Never-Erase)
+  UI --> User : Отобразить карточку перевода\nв стелс-оверлее DWM
+else обрыв WebSocket или таймаут
+  Gemini --> Engine : ws.disconnected
+  Engine --> UI : session.reconnecting(backoff)
+  UI --> User : Индикатор переподключения\nв Mini-HUD (текст сохранён)
+end
+
+deactivate Engine
+deactivate UI
+
+@enduml

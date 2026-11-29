@@ -28,6 +28,14 @@
 - **Полная переписка с Заказчиком (Раунд 1 и Раунд 2):** [`docs/NEGOTIATIONS.md`](docs/NEGOTIATIONS.md)
 - **Обсуждение раундов согласования в GitHub:** [Pull Request #2](https://github.com/vodopad-ik/SDLC/pull/2) (ветка `feature/lab4-sdd-adr`)
 
+### Лабораторная работа № 5 — Моделирование динамического поведения (UML)
+- **Навигация по материалам ЛР № 5:** [`docs/lab5/README.md`](docs/lab5/README.md) (ветка `lab5-uml`)
+- **Глоссарий проекта:** [`docs/lab5/glossary.md`](docs/lab5/glossary.md)
+- **Дополнительные спецификации:** [`docs/lab5/supplementary-specs.md`](docs/lab5/supplementary-specs.md)
+- **Описания актёров и потоки событий (`UC-01`–`UC-09`):** [`docs/lab5/use-cases.md`](docs/lab5/use-cases.md)
+- **UML-диаграммы (PlantUML, PNG и PDF):** [`docs/lab5/uml/`](docs/lab5/uml/) (`use-case`, `activity`, `state-machine`, `sequence`)
+- **Обновлённый SDD (v1.1) и ADR-0007:** [`sdd/sdd.md`](sdd/sdd.md), [`adr/0007-uml-dynamic-behavior.md`](adr/0007-uml-dynamic-behavior.md)
+
 ---
 
 ## О сквозном проекте «Elor C++»
@@ -48,5 +56,6 @@
 | `main` | Актуальная основная ветка с влитыми спецификациями ЛР № 3 (`SRS`) и ЛР № 4 (`SDD`, `ADR`, `ROADMAP`, `NEGOTIATIONS`) |
 | `feature/lab3-srs` | Разработка и рецензирование спецификации требований SRS (см. [PR #1](https://github.com/vodopad-ik/SDLC/pull/1)) |
 | `feature/lab4-sdd-adr` | Разработка SDD, ADR 0001–0006, дорожной карты и 2 раунда переговоров (см. [PR #2](https://github.com/vodopad-ik/SDLC/pull/2)) |
+| `lab5-uml` | ЛР № 5: глоссарий, доп. спецификации, потоки событий, 4 UML-диаграммы PlantUML, обновлённый SDD и ADR-0007 |
 | `ProjectTemplate` | Базовый шаблон структуры каталогов (ЛР № 2) |
 | `lab1` | Исходный проект ЛР № 1 («Калькулятор суточной нормы протеина», C++ / Qt Widgets / MVC) |

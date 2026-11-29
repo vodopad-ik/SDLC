@@ -1,0 +1,72 @@
+' Общий стиль UML-диаграмм проекта Elor (ЛР № 5)
+skinparam dpi 220
+skinparam shadowing false
+skinparam monochrome false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam defaultFontColor #111111
+skinparam ArrowColor #222222
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 11
+skinparam linetype polyline
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+  FontColor #111111
+  Style stickman
+}
+
+skinparam boundary {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+  FontColor #111111
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+  FontColor #111111
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+  FontColor #111111
+}
+
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+  FontColor #111111
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #222222
+  StartColor #111111
+  EndColor #111111
+  BarColor #111111
+}
+
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+  FontColor #111111
+  StartColor #111111
+  EndColor #111111
+  AttributeFontSize 11
+}
+
+skinparam sequence {
+  LifeLineBorderColor #666666
+  LifeLineBackgroundColor #E6E6E6
+  ParticipantBorderColor #222222
+  ParticipantBackgroundColor #FFFFFF
+  BoundaryBorderColor #222222
+  BoundaryBackgroundColor #FFFFFF
+  ActorBorderColor #222222
+  ActorBackgroundColor #FFFFFF
+  GroupBorderColor #222222
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderFontColor #111111
+  BoxBorderColor #222222
+}

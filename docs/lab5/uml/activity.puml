@@ -8,7 +8,6 @@ start
 
 if () then ([устройство или сеть недоступны])
   :Вывести диагностику ошибки в Launcher\nи предложить Default Render Device;
-  stop
 else ([канал готов])
   :Открыть стелс-оверлей DWM\n(WDA_EXCLUDEFROMCAPTURE);
   while () is ([сессия активна])
@@ -24,7 +23,8 @@ else ([канал готов])
     endif
   endwhile ([остановка сессии])
   :Остановить захват WASAPI и выполнить\nатомарный экспорт стенограммы (MD / TXT);
-  stop
 endif
+
+stop
 
 @enduml

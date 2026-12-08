@@ -36,6 +36,11 @@
 - **UML-диаграммы (PlantUML, PNG и PDF):** [`docs/lab5/uml/`](docs/lab5/uml/) (`use-case`, `activity`, `state-machine`, `sequence`)
 - **Обновлённый SDD (v1.1) и ADR-0007:** [`sdd/sdd.md`](sdd/sdd.md), [`adr/0007-uml-dynamic-behavior.md`](adr/0007-uml-dynamic-behavior.md)
 
+### Лабораторная работа № 6 — Моделирование статической структуры (UML)
+- **Навигация по материалам ЛР № 6:** [`docs/lab6/README.md`](docs/lab6/README.md) (ветка `lab6-static-uml`)
+- **Статические UML-диаграммы (PDF и PNG):** [`docs/lab6/uml/`](docs/lab6/uml/) (`class`, `component`, `deployment`)
+- **Обновлённый SDD (v1.2, раздел 9) и ADR-0008:** [`sdd/sdd.md`](sdd/sdd.md), [`adr/0008-uml-static-structure.md`](adr/0008-uml-static-structure.md)
+
 ---
 
 ## О сквозном проекте «Elor C++»
@@ -57,5 +62,6 @@
 | `feature/lab3-srs` | Разработка и рецензирование спецификации требований SRS (см. [PR #1](https://github.com/vodopad-ik/SDLC/pull/1)) |
 | `feature/lab4-sdd-adr` | Разработка SDD, ADR 0001–0006, дорожной карты и 2 раунда переговоров (см. [PR #2](https://github.com/vodopad-ik/SDLC/pull/2)) |
 | `lab5-uml` | ЛР № 5: глоссарий, доп. спецификации, потоки событий, 4 UML-диаграммы PlantUML, обновлённый SDD и ADR-0007 |
+| `lab6-static-uml` | ЛР № 6: диаграммы классов, компонентов и развёртывания UML 2.5, обновлённый SDD (v1.2) и ADR-0008 |
 | `ProjectTemplate` | Базовый шаблон структуры каталогов (ЛР № 2) |
 | `lab1` | Исходный проект ЛР № 1 («Калькулятор суточной нормы протеина», C++ / Qt Widgets / MVC) |

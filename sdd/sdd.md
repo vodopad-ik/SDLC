@@ -4,7 +4,7 @@
 
 **Версия:** 1.2  
 **Статус:** Утверждено (Approved)  
-**Дата:** 2026-12-08  
+**Дата:** 2026-12-09  
 **Автор (Ведущий архитектор):** Бышкало Владислав Павлович (студент группы 450503)  
 **Заказчик (Рецензент):** Равковский Андрей Васильевич (студент группы 450503)  
 **Организация:** БГУИР, Факультет компьютерных систем и сетей, Кафедра ЭВМ  
@@ -241,19 +241,19 @@ public:
 
 ## 9. Статическое представление системы (UML-модели, ЛР № 6)
 
-В рамках лабораторной работы № 6 архитектурное описание дополнено тремя статическими UML-диаграммами стандарта **UML 2.5** ([`docs/lab6/uml/`](../docs/lab6/uml/)) и протоколом архитектурного решения [`adr/0008-uml-static-structure.md`](../adr/0008-uml-static-structure.md), согласованными со сценариями `UC-03`, `UC-05` и диаграммой последовательности `SD-01`.
+В рамках лабораторной работы № 6 архитектурное описание дополнено тремя статическими диаграммами стандарта **UML 2.5** ([`docs/lab6/uml/`](../docs/lab6/uml/)) и протоколом архитектурного решения [`adr/0008-uml-static-structure.md`](../adr/0008-uml-static-structure.md), согласованными со сценариями `UC-03`, `UC-05` и диаграммой последовательности `SD-01`.
 
-### 9.1 Диаграмма классов
-Описывает объектную структуру сквозного тракта перевода на уровне 8 ключевых классов и интерфейсов: `OverlayController`, `SessionOrchestrator`, `«interface» IAudioCaptureService`, `WasapiAudioCapture`, `AudioChunk`, `TranslationPipeline`, `CallSession` и `TurnSegment`. Зафиксированы интерфейсная реализация захвата звука (`..|>`), зависимость создания сессии (`«create»`), композиция реплик (`CallSession 1 ◆── 0..* TurnSegment`) и кратность `[0..1]` для опциональных метрик и незавершённых реплик.
+### 9.1 Диаграмма классов (`CD-01`)
+Описывает объектную структуру сквозного тракта перевода в три уровня: верхний уровень управления (`OverlayWindow`, `TranslationCoordinator`, `CallSession`), средний уровень контрактов и обработки (`«interface» IAudioSource`, `SileroVadDetector`, `«interface» ISttProvider`, `TurnSegment`) и нижний уровень реализаций и данных (`WasapiLoopbackSource`, `AudioChunk`, `GeminiLiveClient`, `«enumeration» SpeakerRole`). Зафиксированы две реализации интерфейсов (`..|>`), зависимость создания сессии (`«create»`), композиция реплик (`CallSession 1 ◆── 0..* TurnSegment`) и кратности `[0..1]` / `[*]`.
 
-![Диаграмма классов Elor](../docs/lab6/uml/class.png)
+![Диаграмма классов CD-01](../docs/lab6/uml/class.png)
 
-### 9.2 Диаграмма компонентов
-Раскрывает внутреннюю модульную структуру подсистемы `«subsystem» Elor` (`Stealth Overlay UI`, `Settings & Credentials`, `Session Engine`, `VAD & Turn Detector`, `Audio Capture`, `STT Translation Client`, `Transcript Export`), сборочные соединители интерфейсов (`IConfig`, `IControlRpc`, `IVadTurn`, `IAudioCapture`, `ISttStream`, `ISessionLog`, `ITranscript`) и внешние порты взаимодействия с `Windows WASAPI` и `Gemini Live API`.
+### 9.2 Диаграмма компонентов (`CMP-01`)
+Отражает двухпроцессную декомпозицию системы на подсистемы **`«subsystem» elor-app`** (`Overlay Renderer`, `Launcher & Hotkeys`, `Config & DPAPI Store`) и **`«subsystem» elor-engine`** (`Session Core`, `Transcript Exporter`, `Audio Pipeline`, `VAD & Turn Engine`, `STT Stream Client`), связанные через граничные порты контрактом **`IControlRpc (WS JSON-RPC)`**, а также внешние зависимости `Windows WASAPI`, `ONNX & Local Disk` и `Gemini Live API`.
 
-![Диаграмма компонентов Elor](../docs/lab6/uml/component.png)
+![Диаграмма компонентов CMP-01](../docs/lab6/uml/component.png)
 
-### 9.3 Диаграмма развёртывания
-Определяет физическую топологию выполнения на рабочей станции `Windows 11 Workstation (x64)` с разделением на два процесса (`elor-engine.exe` и `elor-app.exe`), связью по локальному сокету `WS JSON-RPC (127.0.0.1)`, постоянным локальным хранилищем (`DPAPI / Disk: ONNX, MD/TXT`), отношениями `«manifest»` от библиотек `elor_session.lib` и `elor_vad.lib` к логическим компонентам, а также сетевыми путями к внешним узлам `Google Cloud (Gemini Live API)` (`WSS / TLS`) и `Сервер ВКС (Zoom / Teams / Meet)` (`WebRTC`).
+### 9.3 Диаграмма развёртывания (`DEP-01`)
+Фиксирует сквозную физическую топологию слева направо: `Сервер ВКС (Zoom / Teams / Meet)` (`WebRTC / SRTP`) → центральная `Рабочая станция Windows 11 x64` с двумя средами выполнения (`UI Process Qt 6.8 / DWM` с `elor-app.exe` и `Core Process C++23 / ONNX` с `elor-engine.exe` и библиотеками `elor_vad.lib`, `elor_stt.lib`, связанными отношением `«manifest»` с компонентами, плюс два локальных хранилища `DPAPI Vault` и `Локальный диск`) → `Google Cloud (Gemini Live API)` (`WSS / TLS 1.3`).
 
-![Диаграмма развёртывания Elor](../docs/lab6/uml/deployment.png)
+![Диаграмма развёртывания DEP-01](../docs/lab6/uml/deployment.png)
